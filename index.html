@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard Bitcoin</title>
+  <link rel="preconnect" href="https://api.coingecko.com" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="cabecalho">
+    <div class="cabecalho__titulo">
+      <span class="logo-btc">₿</span>
+      <h1>Dashboard Bitcoin</h1>
+    </div>
+    <div class="cabecalho__preco">
+      <span id="precoAtual" class="preco-grande">—</span>
+      <span id="variacao24h" class="badge">—</span>
+    </div>
+  </header>
+
+  <!-- Aviso global de erro / limite de API -->
+  <div id="aviso" class="aviso oculto" role="alert"></div>
+
+  <main class="conteudo">
+    <!-- Cards de resumo -->
+    <section class="cards" aria-label="Resumo do mercado">
+      <article class="card">
+        <span class="card__rotulo">Preço atual</span>
+        <span id="cardPreco" class="card__valor">—</span>
+      </article>
+      <article class="card">
+        <span class="card__rotulo">Variação 24h</span>
+        <span id="cardVariacao" class="card__valor">—</span>
+      </article>
+      <article class="card">
+        <span class="card__rotulo">Máxima 24h</span>
+        <span id="cardMax" class="card__valor">—</span>
+      </article>
+      <article class="card">
+        <span class="card__rotulo">Mínima 24h</span>
+        <span id="cardMin" class="card__valor">—</span>
+      </article>
+      <article class="card">
+        <span class="card__rotulo">Market Cap</span>
+        <span id="cardMarketCap" class="card__valor">—</span>
+      </article>
+      <article class="card">
+        <span class="card__rotulo">Volume 24h</span>
+        <span id="cardVolume" class="card__valor">—</span>
+      </article>
+    </section>
+
+    <!-- Gráficos fixos -->
+    <section class="grafico-grid">
+      <div class="painel">
+        <div class="painel__cabecalho">
+          <h2>Variação semanal (7 dias)</h2>
+        </div>
+        <div class="painel__corpo">
+          <div id="loadingSemanal" class="loading">Carregando…</div>
+          <canvas id="chartSemanal"></canvas>
+        </div>
+      </div>
+
+      <div class="painel">
+        <div class="painel__cabecalho">
+          <h2>Variação anual (365 dias)</h2>
+        </div>
+        <div class="painel__corpo">
+          <div id="loadingAnual" class="loading">Carregando…</div>
+          <canvas id="chartAnual"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- Seletor de período + gráfico personalizado -->
+    <section class="painel">
+      <div class="painel__cabecalho">
+        <h2>Período personalizado</h2>
+        <div class="seletor">
+          <div class="seletor__atalhos">
+            <button type="button" class="btn-atalho" data-dias="7">7d</button>
+            <button type="button" class="btn-atalho" data-dias="30">30d</button>
+            <button type="button" class="btn-atalho" data-dias="90">90d</button>
+            <button type="button" class="btn-atalho" data-dias="365">1a</button>
+          </div>
+          <div class="seletor__datas">
+            <label>De <input type="date" id="dataInicio" /></label>
+            <label>Até <input type="date" id="dataFim" /></label>
+            <button type="button" id="btnAtualizar" class="btn-primario">Atualizar</button>
+          </div>
+        </div>
+      </div>
+      <div class="painel__corpo">
+        <div id="loadingPersonalizado" class="loading oculto">Carregando…</div>
+        <canvas id="chartPersonalizado"></canvas>
+      </div>
+    </section>
+
+    <!-- Tabela de dados históricos -->
+    <section class="painel">
+      <div class="painel__cabecalho">
+        <h2>Dados históricos</h2>
+        <div class="resumo-periodo">
+          <span id="resumoPeriodo" class="resumo-periodo__texto">—</span>
+          <button type="button" id="btnOrdenar" class="btn-secundario">Ordenar: mais recente</button>
+        </div>
+      </div>
+      <div class="painel__corpo painel__corpo--tabela">
+        <table class="tabela">
+          <thead>
+            <tr>
+              <th>Data</th>
+              <th>Preço</th>
+            </tr>
+          </thead>
+          <tbody id="tabelaCorpo">
+            <tr><td colspan="2" class="tabela__vazio">Sem dados.</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+  </main>
+
+  <footer class="rodape">
+    <p>Dados fornecidos por <a href="https://www.coingecko.com" target="_blank" rel="noopener">CoinGecko</a>.
+       Projeto educacional — não é recomendação de investimento.</p>
+  </footer>
+
+  <!-- Chart.js + adaptador de datas (CDN) -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.3/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/date-fns@3.6.0/cdn.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+
+  <!-- Scripts do projeto -->
+  <script src="js/api.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
